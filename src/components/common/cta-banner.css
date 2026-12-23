@@ -1,0 +1,35 @@
+.cta {
+  background: linear-gradient(120deg, var(--amber-500), var(--amber-400) 55%, var(--amber-300));
+  border-radius: var(--radius-xl);
+  padding: 64px 48px;
+  text-align: center;
+  color: #231202;
+  box-shadow: var(--shadow-lg);
+}
+
+.cta h2 {
+  color: #231202;
+  font-size: clamp(26px, 3.2vw, 36px);
+}
+
+.cta p {
+  max-width: 560px;
+  margin: 14px auto 0;
+  font-size: 16.5px;
+  font-weight: 500;
+  color: rgba(35, 18, 2, 0.75);
+}
+
+.cta__actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+@media (max-width: 640px) {
+  .cta {
+    padding: 44px 24px;
+  }
+}

@@ -1,0 +1,525 @@
+/* ============ Room layout ============ */
+
+.room {
+  padding: 28px 0 88px;
+  background: var(--surface-2);
+  min-height: 60vh;
+}
+
+.room__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.room__breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.room__breadcrumb a:hover {
+  color: var(--ink);
+}
+
+.room__back-icon {
+  transform: rotate(180deg);
+}
+
+.room__breadcrumb > span {
+  color: var(--faint);
+}
+
+/* Header */
+.room__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.room__badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.room__title h1 {
+  font-size: clamp(26px, 3.4vw, 36px);
+}
+
+.room__title p {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.room__meta {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 12px 28px;
+  margin: 0;
+}
+
+.room__meta dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+  margin-bottom: 4px;
+}
+
+.room__meta dt svg {
+  color: var(--amber-600);
+}
+
+.room__meta dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Grid chính */
+.room__grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+.room__main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Rules card */
+.room__rules {
+  padding: 22px 24px;
+}
+
+.room__rules h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15.5px;
+  margin-bottom: 14px;
+}
+
+.room__rules h3 svg {
+  color: var(--amber-600);
+}
+
+.room__rules-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* History card */
+.room__history {
+  padding: 22px 24px;
+}
+
+.room__history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.room__history-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15.5px;
+}
+
+.room__history-head h3 svg {
+  color: var(--amber-600);
+}
+
+.room__history-count {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.room__history-note {
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.room__history ul {
+  display: flex;
+  flex-direction: column;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.room__history li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  animation: bidIn 0.35s ease;
+}
+
+.room__history li:nth-child(even) {
+  background: var(--surface-2);
+}
+
+@keyframes bidIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.room__seq {
+  width: 44px;
+  flex: none;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.room__alias {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.room__alias em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--amber-600);
+  font-weight: 600;
+}
+
+.room__alias svg {
+  color: var(--amber-500);
+}
+
+.room__alias.is-leader {
+  font-weight: 700;
+}
+
+.room__amount {
+  flex: none;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.room__time {
+  flex: none;
+  width: 74px;
+  text-align: right;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.room__history li.is-you {
+  background: var(--amber-50);
+  border: 1px solid var(--amber-100);
+}
+
+.room__history-empty {
+  padding: 28px 12px;
+  text-align: center;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+/* Timeline card */
+.room__after {
+  padding: 22px 24px;
+}
+
+.room__after h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15.5px;
+  margin-bottom: 18px;
+}
+
+.room__after h3 svg {
+  color: var(--amber-600);
+}
+
+.room__timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  counter-reset: tl;
+}
+
+.room__timeline li {
+  position: relative;
+  padding: 14px 14px 12px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.room__timeline li::before {
+  counter-increment: tl;
+  content: counter(tl);
+  position: absolute;
+  top: -9px;
+  left: 12px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--navy-900);
+  color: var(--amber-400);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.room__timeline b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.room__timeline span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ============ Bid panel ============ */
+
+.room__panel {
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-top: 4px solid var(--amber-500);
+}
+
+.room__connection {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 13px;
+}
+
+.room__connection--connecting {
+  background: var(--faint);
+  animation: none;
+}
+
+.room__price span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.room__price strong {
+  display: block;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.room__leader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.room__leader b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.room__countdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.room__min-next {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.room__min-next b {
+  color: var(--amber-600);
+}
+
+.room__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.room__quick-chip {
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.room__quick-chip:hover {
+  border-color: var(--amber-500);
+  color: var(--amber-600);
+  background: var(--amber-50);
+}
+
+.room__terms {
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--faint);
+}
+
+/* Kết quả khi phiên kết thúc */
+.room__result {
+  text-align: center;
+  padding: 18px 6px;
+}
+
+.room__result > svg {
+  color: var(--green-500);
+  margin-inline: auto;
+}
+
+.room__result h3 {
+  margin-top: 12px;
+  font-size: 19px;
+}
+
+.room__result-price {
+  margin-top: 10px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.room__result-alias {
+  margin-top: 4px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.room__result-alias b {
+  color: var(--ink);
+}
+
+.room__result-note {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: left;
+}
+
+/* Notice */
+.room__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  font-weight: 500;
+  border-radius: 12px;
+  padding: 12px 14px;
+  animation: bidIn 0.25s ease;
+}
+
+.room__notice svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.room__notice--success {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--green-600);
+}
+
+.room__notice--error {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.room__notice--warn {
+  background: var(--amber-50);
+  color: var(--amber-600);
+}
+
+.room__notice--info {
+  background: #e0eaff;
+  color: #2563eb;
+}
+
+/* ============ Responsive ============ */
+
+@media (max-width: 1080px) {
+  .room__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .room__panel {
+    position: static;
+    order: -1;
+  }
+
+  .room__meta {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+
+@media (max-width: 560px) {
+  .room__timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+}

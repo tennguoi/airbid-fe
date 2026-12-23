@@ -1,0 +1,159 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav__inner {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.logo--light {
+  color: #fff;
+}
+
+.logo svg {
+  display: block;
+  flex: none;
+}
+
+.nav__brand {
+  display: inline-flex;
+}
+
+.nav__links {
+  display: flex;
+  gap: 2px;
+}
+
+.nav__link {
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text);
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav__link:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.nav__link--active {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--amber-50);
+}
+
+.nav__spacer {
+  flex: 1;
+}
+
+.nav__auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Burger */
+.nav__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.nav__burger span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.nav__burger--open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav__burger--open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav__burger--open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav__mobile {
+  display: none;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  padding: 16px 24px 22px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav__mobile-link {
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.nav__mobile-link:hover {
+  background: var(--surface-2);
+}
+
+.nav__mobile-link--active {
+  background: var(--amber-50);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.nav__mobile-auth {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+@media (max-width: 1080px) {
+  .nav__links {
+    display: none;
+  }
+
+  .nav__burger {
+    display: flex;
+  }
+
+  .nav__mobile {
+    display: flex;
+  }
+
+  .nav__auth {
+    display: none;
+  }
+}

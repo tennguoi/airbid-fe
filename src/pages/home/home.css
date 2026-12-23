@@ -1,0 +1,721 @@
+/* ============================================================
+   HERO — ngôn ngữ "catalog đấu giá": giấy ấm, hairline, số mono
+   ============================================================ */
+
+.hero {
+  position: relative;
+  overflow: clip;
+  background: repeating-linear-gradient(
+      180deg,
+      transparent 0 55px,
+      rgba(23, 19, 16, 0.03) 55px 56px
+    ),
+    var(--paper);
+  color: var(--text);
+}
+
+/* Dải ngày — trang nhất kiểu ấn phẩm */
+.hero__strip {
+  border-bottom: 1px solid var(--line-warm);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.hero__strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero__strip-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink-strong);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  align-items: center;
+  gap: 64px;
+  padding-block: 76px 88px;
+}
+
+/* --- Copy --- */
+
+.hero__title {
+  color: var(--ink-strong);
+  font-size: clamp(38px, 4.8vw, 58px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--amber-600);
+}
+
+.hero__desc {
+  margin-top: 24px;
+  max-width: 520px;
+  font-size: 16.5px;
+  color: var(--muted);
+}
+
+.hero__cta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+/* Index kiểu mục lục — 3 dòng kẻ ngang thay cho dải số liệu */
+.hero__index {
+  margin-top: 44px;
+  max-width: 520px;
+}
+
+.hero__index li {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 13px 2px;
+  border-top: 1px solid var(--line-warm);
+}
+
+.hero__index li:last-child {
+  border-bottom: 1px solid var(--line-warm);
+}
+
+.hero__index-no {
+  flex: none;
+  padding-top: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--amber-600);
+}
+
+.hero__index b {
+  display: block;
+  font-size: 15px;
+  color: var(--ink-strong);
+}
+
+.hero__index span {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* ============================================================
+   LOT TICKET — vé lô với khối màu lệch phía sau
+   ============================================================ */
+
+.hero__visual {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lot-wrap {
+  position: relative;
+  width: min(440px, 100%);
+}
+
+.lot-wrap::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  right: -16px;
+  bottom: -16px;
+  left: 16px;
+  background: var(--amber-100);
+  border: 1.5px solid var(--ink-strong);
+  border-radius: 6px;
+}
+
+.lot {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  border: 1.5px solid var(--ink-strong);
+  border-radius: 6px;
+  padding: 24px;
+}
+
+.lot__stamp {
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  z-index: 2;
+  transform: rotate(4deg);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--ink-strong);
+  background: var(--paper);
+  border: 1.5px solid var(--ink-strong);
+  border-radius: 3px;
+  padding: 4px 9px;
+}
+
+.lot__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--ink-strong);
+}
+
+.lot__no {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-strong);
+}
+
+.lot__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--green-600);
+}
+
+.lot__live .pulse-dot {
+  width: 7px;
+  height: 7px;
+}
+
+/* Giá — số lớn kiểu bảng niêm yết */
+.lot__price {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-warm);
+}
+
+.lot__price-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.lot__price strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+
+.lot__price strong small {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.lot__inc {
+  display: inline-flex;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--amber-600);
+  background: var(--amber-50);
+  border: 1px solid var(--amber-100);
+  border-radius: 4px;
+  padding: 3px 9px;
+}
+
+/* Hàng thông tin với dòng kẻ chấm như danh mục */
+.lot__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-warm);
+}
+
+.lot__row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.lot__row dt {
+  flex: none;
+  color: var(--muted);
+}
+
+.lot__dots {
+  flex: 1;
+  min-width: 24px;
+  border-bottom: 2px dotted #ddd5c2;
+  transform: translateY(-3px);
+}
+
+.lot__row dd {
+  flex: none;
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink-strong);
+  text-align: right;
+}
+
+/* Sổ bid mini */
+.lot__ledger {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-warm);
+}
+
+.lot__ledger-title {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.lot__ledger-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.lot__ledger-row:first-of-type {
+  background: var(--amber-50);
+  color: var(--ink-strong);
+}
+
+.lot__ledger-seq {
+  width: 36px;
+  flex: none;
+  opacity: 0.55;
+}
+
+.lot__ledger-alias {
+  flex: 1;
+  min-width: 0;
+}
+
+.lot__ledger-amt {
+  font-weight: 700;
+}
+
+.lot__ledger-time {
+  flex: none;
+  opacity: 0.65;
+}
+
+/* Chân vé */
+.lot__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+}
+
+.lot__countdown {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lot__countdown-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.lot__countdown b {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.lot__countdown-urgent {
+  color: var(--red-500) !important;
+}
+
+.lot__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 50px;
+  background: var(--ink-strong);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  transition: background 0.15s, gap 0.15s;
+}
+
+.lot__cta:hover {
+  background: #000;
+  gap: 14px;
+}
+
+/* ============================================================
+   TICKER — dải giá chạy ngang chân hero
+   ============================================================ */
+
+.hero__ticker {
+  overflow: hidden;
+  background: #fff;
+  border-top: 1px solid var(--line-warm);
+  border-bottom: 1px solid var(--line-warm);
+}
+
+.hero__ticker-track {
+  display: inline-flex;
+  width: max-content;
+  animation: ticker 38s linear infinite;
+}
+
+.hero__ticker:hover .hero__ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hero__ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 0 11px 26px;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hero__ticker-item::after {
+  content: '◆';
+  margin-left: 26px;
+  font-size: 7px;
+  color: var(--amber-400);
+}
+
+.hero__ticker-item b {
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.hero__ticker-item > span:nth-child(2) {
+  color: var(--ink-strong);
+}
+
+.hero__ticker-item .mono {
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.hero__ticker-state {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero__ticker-state--live {
+  color: var(--green-600);
+}
+
+.hero__ticker-state--sold {
+  color: var(--faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__ticker-track {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   FEATURED
+   ============================================================ */
+
+.featured__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 44px;
+}
+
+/* ============================================================
+   STEPS (how it works trên home)
+   ============================================================ */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.steps__item {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.steps__item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.steps__num {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--amber-100);
+  color: var(--amber-600);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.steps__icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--navy-900);
+  color: var(--amber-400);
+  margin-bottom: 16px;
+}
+
+.steps__item h3 {
+  font-size: 16.5px;
+  margin-bottom: 8px;
+}
+
+.steps__item p {
+  font-size: 13.8px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+/* ============================================================
+   VALUE SPLIT
+   ============================================================ */
+
+.value {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.value__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  box-shadow: var(--shadow-sm);
+}
+
+.value__panel--dark {
+  background: var(--navy-900);
+  border-color: var(--navy-800);
+}
+
+.value__panel--dark h3 {
+  color: #fff;
+}
+
+.value__panel--dark p {
+  color: #9fb0c9;
+}
+
+.value__icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--amber-100);
+  color: var(--amber-600);
+  margin-bottom: 20px;
+}
+
+.value__panel--dark .value__icon {
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--amber-400);
+}
+
+.value__panel h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.value__panel p {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.value__panel ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.value__panel li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+}
+
+.value__panel--dark li {
+  color: #cbd6e6;
+}
+
+.value__panel li svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--green-500);
+}
+
+.value__panel .btn {
+  margin-top: auto;
+}
+
+/* ============================================================
+   TRUST
+   ============================================================ */
+
+.trust-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+}
+
+.trust-card__icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--amber-400);
+  margin-bottom: 18px;
+}
+
+.trust-card h3 {
+  font-size: 17px;
+  margin-bottom: 9px;
+}
+
+.trust-card p {
+  font-size: 14px;
+  color: #9fb0c9;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1080px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 52px;
+    padding-block: 56px 64px;
+  }
+
+  .hero__visual {
+    justify-content: flex-start;
+  }
+
+  .lot-wrap {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .value {
+    grid-template-columns: 1fr;
+  }
+
+  .value__panel {
+    padding: 30px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__strip-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+  }
+
+  .lot {
+    padding: 18px;
+  }
+
+  .lot__price strong {
+    font-size: 34px;
+  }
+
+  .lot-wrap::before {
+    top: 10px;
+    right: -8px;
+    bottom: -8px;
+    left: 8px;
+  }
+}
